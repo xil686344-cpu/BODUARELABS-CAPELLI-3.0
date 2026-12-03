@@ -6,7 +6,7 @@
 
 ![Demo Capelli 3.0: foto, corte y color, antes/después, ficha — paso a paso](docs/demo-capelli-es.gif)
 
-App macOS para la **prueba fotorrealista de cortes y colores**: subes una foto, eliges corte y color, y te ves con el nuevo look — misma cara, misma foto — antes de las tijeras. BoduareLabs ©. Funciona en **Catalina (10.15)** y posteriores. Pensada para **salones y peluqueros**: modo cliente con nombre + historial local para el test de decisión pre-corte.
+App macOS para la **prueba fotorrealista de cortes y colores**: subes una foto, eliges corte y color, y te ves con el nuevo look — misma cara, misma foto — antes de las tijeras. BoduareLabs ©. Funciona en **Catalina (10.15)** y posteriores — **Monterey (12)** en Mac Pro 2013 (Trashcan) incluido. Pensada para **salones y peluqueros**: modo cliente con nombre + historial local para el test de decisión pre-corte.
 
 *Ventana: ANTES/DESPUÉS, selección de corte + color, historial de clientas (maqueta fiel al código tkinter).*
 
@@ -15,7 +15,7 @@ App macOS para la **prueba fotorrealista de cortes y colores**: subes una foto, 
 - 💇‍♀️ **12 cortes** (bob, pixie, largo escalado, flequillo cortina, fade, afro, beach waves, shag, undercut, moño, rapado, flequillo recto) + **9 colores** (mantén el tuyo o revolucionalo)
 - 🪞 Misma cara garantizada: el prompt AI cambia SOLO el pelo, nunca la identidad
 - 👩‍💼 Modo salón: nombre de cliente en cada resultado, historial local (JSON en `lavoro/`)
-- 🐍 Solo stdlib Python 3.8 + tkinter: cero dependencias, funciona en Catalina
+- 🐍 Solo stdlib Python 3.8 + tkinter: cero dependencias, funciona en Catalina y Monterey (Mac Pro 2013 incluido)
 
 ![Capelli 3.0 AR en vivo: máscara poly sobre video real](docs/screenshot-capelli-ar-es.png)
 
@@ -23,7 +23,7 @@ App macOS para la **prueba fotorrealista de cortes y colores**: subes una foto, 
 
 ## Requisitos
 
-- macOS **Catalina (10.15)** o superior, Python 3.8+
+- macOS **Catalina (10.15)** o superior (**Monterey (12)** en Mac Pro 2013 incluido), Python 3.8+
 - Una clave de image-edit (elige una):
   - **Gemini** (por defecto: fácil y económica) — clave gratis en https://aistudio.google.com/apikey
   - **OpenAI** (`gpt-image-1`, de pago) — `config-esempio-openai.json`
@@ -60,6 +60,16 @@ Proveedor custom: cualquier endpoint image-edit OpenAI-compatible (`provider: cu
 ## Privacidad (en el salón léelo)
 
 La foto de la clienta se envía al proveedor elegido en config: explica dónde va y pide consentimiento antes de generar. Los archivos quedan en `lavoro/` en tu Mac: bórralos al final del día si hace falta. Documentos internos en italiano (ver `docs/MODELLI.md`).
+
+## Monterey en Mac Pro 2013 (Trashcan): TIPS y SOLUCIONES
+
+Pensado para este Mac: **Mac Pro 2013 (MacPro6,1, Trashcan) — Xeon de 6 núcleos, 64 GB de RAM, doble AMD FirePro D500 — con macOS Monterey (12.x)**, el último macOS oficial para esta máquina. Catalina sigue siendo compatible: abajo hay notas adicionales para Monterey.
+
+- **Python correcto**: instala Python 3.11/3.12 Intel de 64 bits desde python.org (NO el Python del sistema, NO compilaciones ARM). Prueba: `python3 -c "import tkinter; print('ok')"`.
+- **Inicio**: `python3 capelli.py` desde la Terminal. Si la ventana queda en blanco, relanza desde la Terminal para leer el error.
+- **IA local en CPU**: las D500 no aceleran modelos — todo corre en la CPU de 6 núcleos. Con 64 GB mantén navegador + modelo abiertos: usa modelos 7B (`ollama pull qwen2.5-vl:7b`); la primera respuesta es lenta, es normal.
+- **Permisos**: en el primer inicio permite Micrófono/Acceso total al disco en Ajustes del Sistema → Privacidad y Seguridad si se piden.
+- **WORKAROUND para `.command`**: los archivos de GitHub pierden el permiso de ejecución → `chmod +x *.command` antes del doble clic.
 
 ## Licencia
 
