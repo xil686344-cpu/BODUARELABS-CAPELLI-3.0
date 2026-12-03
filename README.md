@@ -6,7 +6,7 @@
 
 ![Capelli 3.0 demo: photo, cut and color, before/after, client file — step by step](docs/demo-capelli-en.gif)
 
-macOS desktop app for **photorealistic hairstyle try-on**: upload a photo, pick a cut and a color, and see yourself with the new look — same face, same photo — before the scissors. BoduareLabs ©. Runs on **Catalina (10.15)** and later. Built for **salons and hairdressers**: client mode with name + local history for the pre-cut decision test.
+macOS desktop app for **photorealistic hairstyle try-on**: upload a photo, pick a cut and a color, and see yourself with the new look — same face, same photo — before the scissors. BoduareLabs ©. Runs on **Catalina (10.15)** and later — including **Monterey (12)** on Mac Pro 2013 (Trashcan). Built for **salons and hairdressers**: client mode with name + local history for the pre-cut decision test.
 
 *Window: BEFORE/AFTER, cut + color pickers, client history (mockup faithful to the tkinter code).*
 
@@ -15,7 +15,7 @@ macOS desktop app for **photorealistic hairstyle try-on**: upload a photo, pick 
 - 💇‍♀️ **12 cuts** (bob, pixie, long layers, curtain bangs, fade, afro, beach waves, shag, undercut, chignon, buzz, full bangs) + **9 colors** (keep yours or revolutionize it)
 - 🪞 Same face guaranteed: the AI prompt changes ONLY hair, never identity
 - 👩‍💼 Salon mode: client name on every result, local history (JSON in `lavoro/`)
-- 🐍 Stdlib Python 3.8 + tkinter only: zero dependencies, runs on Catalina
+- 🐍 Stdlib Python 3.8 + tkinter only: zero dependencies, runs on Catalina and Monterey (Mac Pro 2013 included)
 
 ![Capelli 3.0 live AR: poly mask over real video](docs/screenshot-capelli-ar-en.png)
 
@@ -23,7 +23,7 @@ macOS desktop app for **photorealistic hairstyle try-on**: upload a photo, pick 
 
 ## Requirements
 
-- macOS **Catalina (10.15)** or later, Python 3.8+
+- macOS **Catalina (10.15)** or later (**Monterey (12)** on Mac Pro 2013 included), Python 3.8+
 - An image-edit API key (pick one):
   - **Gemini** (default: easy + cheap) — free key at https://aistudio.google.com/apikey
   - **OpenAI** (`gpt-image-1`, pay per call) — `config-esempio-openai.json`
@@ -60,6 +60,16 @@ Custom provider: any OpenAI-compatible image-edit endpoint (`provider: custom` +
 ## Privacy (read this in a salon)
 
 The client's photo is sent to the provider chosen in config — explain where it goes and get consent first. Files stay in `lavoro/` on your Mac: delete them at end of day if needed. Internal docs are in Italian (see `docs/MODELLI.md`).
+
+## Monterey on Mac Pro 2013 (Trashcan): TIPS and WORKAROUNDS
+
+Written for this Mac: **Mac Pro 2013 (MacPro6,1, Trashcan) — 6-core Xeon, 64 GB RAM, dual AMD FirePro D500 — running macOS Monterey (12.x)**, the last official macOS for this machine. Catalina is still supported: below are extra notes for Monterey.
+
+- **Right Python**: install 64-bit Intel Python 3.11/3.12 from python.org (NOT system Python, NOT ARM builds). Test: `python3 -c "import tkinter; print('ok')"`.
+- **Launch**: `python3 capelli.py` from Terminal. If the window stays blank, relaunch from Terminal to read the error.
+- **Local AI on CPU**: the D500s don't accelerate models — everything runs on the 6-core CPU. With 64 GB keep browser + model open: use 7B models (`ollama pull qwen2.5-vl:7b`); the first answer is slow, that's normal.
+- **Permissions**: on first launch allow Microphone/Full Disk Access in System Settings → Privacy & Security if requested.
+- **WORKAROUND for `.command` files**: files from GitHub lose the exec bit → `chmod +x *.command` before double-clicking.
 
 ## License
 
