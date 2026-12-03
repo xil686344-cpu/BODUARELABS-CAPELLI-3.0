@@ -1,0 +1,71 @@
+[🇬🇧 English](README.md) | [🇮🇹 Italiano](README.it.md) | [🇪🇸 Español](README.es.md) | [🇫🇷 Français](README.fr.md) | **🇩🇪 Deutsch**
+
+# Capelli 3.0
+
+![Capelli 3.0: gleiches Gesicht, neue Haare — fotorealistischer KI-Test](docs/screenshot-capelli-de.png)
+
+macOS-App für die **fotorealistische Anprobe von Schnitten und Farben**: Foto laden, Schnitt und Farbe wählen, und sich mit dem neuen Look sehen — gleiches Gesicht, gleiches Foto — vor der Schere. BoduareLabs ©. Läuft ab **Catalina (10.15)**. Für **Salons und Friseure** gebaut: Kundenmodus mit Name + lokalem Verlauf für den Entscheidungs-Test vor dem Schnitt.
+
+*Fenster: VORHER/NACHHER, Schnitt- + Farbauswahl, Kundenverlauf (Mockup nah am tkinter-Code).*
+
+## Funktionen
+
+- 💇‍♀️ **12 Schnitte** (Bob, Pixie, lang gestuft, Curtain-Pony, Fade, Afro, Beach Waves, Shag, Undercut, Dutt, Buzz, gerader Pony) + **9 Farben** (eigene behalten oder revolutionieren)
+- 🪞 Gleiches Gesicht garantiert: Der KI-Prompt ändert NUR die Haare, nie die Identität
+- 👩‍💼 Salonmodus: Kundenname auf jedem Ergebnis, lokaler Verlauf (JSON in `lavoro/`)
+- 🐍 Nur Stdlib-Python 3.8 + tkinter: null Abhängigkeiten, läuft auf Catalina
+
+## Voraussetzungen
+
+- macOS **Catalina (10.15)** oder neuer, Python 3.8+
+- Ein Image-Edit-Schlüssel (einen wählen):
+  - **Gemini** (Standard: einfach + günstig) — Gratis-Schlüssel auf https://aistudio.google.com/apikey
+  - **OpenAI** (`gpt-image-1`, kostenpflichtig) — `config-esempio-openai.json`
+
+## Schnellstart
+
+```bash
+git clone https://github.com/xil686344-cpu/BoduareLabs-Capelli-3.0.git
+cd BoduareLabs-Capelli-3.0
+cp config-esempio.json config.json
+export CAPELLI_LLM_KEY="der-schlüssel"     # oder Schlüsselbund, siehe unten
+python3 capelli.py
+```
+
+1. **Foto öffnen…** (Gesicht im Vordergrund ist am besten)
+2. **Kundin**-Name eintragen (Salonmodus), **Schnitt** + **Farbe** wählen
+3. **Look testen** — ca. eine Minute — VORHER/NACHHER nebeneinander
+4. Das Ergebnis landet in `lavoro/` und im Verlauf
+
+Schlüssel im Schlüsselbund (einmalig, ohne env):
+
+```bash
+security add-generic-password -s capelli-chiave -a api-key -w DER-SCHLÜSSEL
+```
+
+## Schnitte & Farben
+
+| Schnitte (12) | Farben (9) |
+|---|---|
+| Bob, Pixie, lang gestuft, Curtain-Pony, Fade, Afro, Beach Waves, 70s-Shag, Undercut, Dutt, Buzz, gerader Pony | eigene, rabenschwarz, kastanie, platinblond, kupfer, intensives rot, silber, pastellrosa, nachtblau |
+
+Custom-Anbieter: beliebiger OpenAI-kompatibler Image-Edit-Endpoint (`provider: custom` + `base_url` in config).
+
+## Datenschutz (im Salon lesen)
+
+Das Kundenfoto geht an den in config gewählten Anbieter: erklärt, wohin es geht, und holt die Zustimmung vor dem Generieren. Dateien bleiben in `lavoro/` auf eurem Mac: bei Bedarf abends löschen. Interne Docs auf Italienisch (siehe `docs/MODELLI.md`).
+
+## Lizenz
+
+**MIT © 2026 BoduareLabs** — Volltext in [`LICENSE`](LICENSE).
+
+
+
+
+
+
+
+
+
+
+<p align="center">BoduareLabs ©</p>
