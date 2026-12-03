@@ -4,6 +4,8 @@
 
 ![Capelli 3.0: same face, new hair — photorealistic AI try-on](docs/screenshot-capelli-en.png)
 
+![Capelli 3.0 demo: photo, cut and color, before/after, client file — step by step](docs/demo-capelli-en.gif)
+
 macOS desktop app for **photorealistic hairstyle try-on**: upload a photo, pick a cut and a color, and see yourself with the new look — same face, same photo — before the scissors. BoduareLabs ©. Runs on **Catalina (10.15)** and later. Built for **salons and hairdressers**: client mode with name + local history for the pre-cut decision test.
 
 *Window: BEFORE/AFTER, cut + color pickers, client history (mockup faithful to the tkinter code).*
