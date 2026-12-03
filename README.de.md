@@ -4,6 +4,8 @@
 
 ![Capelli 3.0: gleiches Gesicht, neue Haare — fotorealistischer KI-Test](docs/screenshot-capelli-de.png)
 
+![Capelli 3.0-Demo: Foto, Schnitt und Farbe, vorher/nachher, Kartei — Schritt für Schritt](docs/demo-capelli-de.gif)
+
 macOS-App für die **fotorealistische Anprobe von Schnitten und Farben**: Foto laden, Schnitt und Farbe wählen, und sich mit dem neuen Look sehen — gleiches Gesicht, gleiches Foto — vor der Schere. BoduareLabs ©. Läuft ab **Catalina (10.15)**. Für **Salons und Friseure** gebaut: Kundenmodus mit Name + lokalem Verlauf für den Entscheidungs-Test vor dem Schnitt.
 
 *Fenster: VORHER/NACHHER, Schnitt- + Farbauswahl, Kundenverlauf (Mockup nah am tkinter-Code).*
