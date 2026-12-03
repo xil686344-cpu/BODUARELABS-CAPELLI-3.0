@@ -1,0 +1,9 @@
+{
+  "provider": "openai",
+  "model": "gpt-image-1",
+  "foto_max_px": 1024,
+  "stile": "bob",
+  "colore": "mantieni",
+  "workspace": "./lavoro",
+  "_nota_chiave": "chiave via CAPELLI_LLM_KEY o portachiavi 'capelli-chiave'. OpenAI image-edit (gpt-image-1) a pagamento per chiamata."
+}
