@@ -1,0 +1,71 @@
+**🇬🇧 English** | [🇮🇹 Italiano](README.it.md) | [🇪🇸 Español](README.es.md) | [🇫🇷 Français](README.fr.md) | [🇩🇪 Deutsch](README.de.md)
+
+# Capelli 3.0
+
+![Capelli 3.0: same face, new hair — photorealistic AI try-on](docs/screenshot-capelli-en.png)
+
+macOS desktop app for **photorealistic hairstyle try-on**: upload a photo, pick a cut and a color, and see yourself with the new look — same face, same photo — before the scissors. BoduareLabs ©. Runs on **Catalina (10.15)** and later. Built for **salons and hairdressers**: client mode with name + local history for the pre-cut decision test.
+
+*Window: BEFORE/AFTER, cut + color pickers, client history (mockup faithful to the tkinter code).*
+
+## Features
+
+- 💇‍♀️ **12 cuts** (bob, pixie, long layers, curtain bangs, fade, afro, beach waves, shag, undercut, chignon, buzz, full bangs) + **9 colors** (keep yours or revolutionize it)
+- 🪞 Same face guaranteed: the AI prompt changes ONLY hair, never identity
+- 👩‍💼 Salon mode: client name on every result, local history (JSON in `lavoro/`)
+- 🐍 Stdlib Python 3.8 + tkinter only: zero dependencies, runs on Catalina
+
+## Requirements
+
+- macOS **Catalina (10.15)** or later, Python 3.8+
+- An image-edit API key (pick one):
+  - **Gemini** (default: easy + cheap) — free key at https://aistudio.google.com/apikey
+  - **OpenAI** (`gpt-image-1`, pay per call) — `config-esempio-openai.json`
+
+## Quick start
+
+```bash
+git clone https://github.com/xil686344-cpu/BoduareLabs-Capelli-3.0.git
+cd BoduareLabs-Capelli-3.0
+cp config-esempio.json config.json
+export CAPELLI_LLM_KEY="your-key"     # or macOS keychain, see below
+python3 capelli.py
+```
+
+1. **Open photo…** (face in the foreground works best)
+2. Type the **client** name (salon mode), pick **cut** + **color**
+3. **Try the look** — about a minute — BEFORE/AFTER side by side
+4. The result is saved in `lavoro/` and logged in history
+
+Key in the keychain (one time, no env vars):
+
+```bash
+security add-generic-password -s capelli-chiave -a api-key -w THE-KEY
+```
+
+## Cuts & colors
+
+| Cuts (12) | Colors (9) |
+|---|---|
+| bob, pixie, long layers, curtain bangs, fade, afro, beach waves, 70s shag, undercut, chignon, buzz, full bangs | keep yours, jet black, chestnut, platinum, copper, vivid red, silver, pastel pink, midnight blue |
+
+Custom provider: any OpenAI-compatible image-edit endpoint (`provider: custom` + `base_url` in config).
+
+## Privacy (read this in a salon)
+
+The client's photo is sent to the provider chosen in config — explain where it goes and get consent first. Files stay in `lavoro/` on your Mac: delete them at end of day if needed. Internal docs are in Italian (see `docs/MODELLI.md`).
+
+## License
+
+**MIT © 2026 BoduareLabs** — full text in [`LICENSE`](LICENSE).
+
+
+
+
+
+
+
+
+
+
+<p align="center">BoduareLabs ©</p>
