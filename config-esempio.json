@@ -1,0 +1,9 @@
+{
+  "provider": "gemini",
+  "model": "gemini-2.5-flash-image",
+  "foto_max_px": 1024,
+  "stile": "bob",
+  "colore": "mantieni",
+  "workspace": "./lavoro",
+  "_nota_chiave": "chiave via CAPELLI_LLM_KEY o portachiavi 'capelli-chiave' (security add-generic-password -s capelli-chiave -a api-key -w XXX). Chiave Google AI Studio: https://aistudio.google.com/apikey"
+}
