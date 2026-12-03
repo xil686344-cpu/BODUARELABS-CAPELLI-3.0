@@ -4,6 +4,8 @@
 
 ![Capelli 3.0: misma cara, pelo nuevo — prueba AI fotorrealista](docs/screenshot-capelli-es.png)
 
+![Demo Capelli 3.0: foto, corte y color, antes/después, ficha — paso a paso](docs/demo-capelli-es.gif)
+
 App macOS para la **prueba fotorrealista de cortes y colores**: subes una foto, eliges corte y color, y te ves con el nuevo look — misma cara, misma foto — antes de las tijeras. BoduareLabs ©. Funciona en **Catalina (10.15)** y posteriores. Pensada para **salones y peluqueros**: modo cliente con nombre + historial local para el test de decisión pre-corte.
 
 *Ventana: ANTES/DESPUÉS, selección de corte + color, historial de clientas (maqueta fiel al código tkinter).*
