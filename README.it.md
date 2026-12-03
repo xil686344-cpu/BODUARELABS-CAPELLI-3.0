@@ -4,6 +4,8 @@
 
 ![Capelli 3.0: stessa faccia, nuovi capelli — prova AI fotorealistica](docs/screenshot-capelli-it.png)
 
+![Demo Capelli 3.0: foto, taglio e colore, prima/dopo, dossier — passo passo](docs/demo-capelli-it.gif)
+
 App macOS per la **prova fotorealistica di tagli e colori**: carichi una foto, scegli taglio e colore, e ti vedi col nuovo look — stessa faccia, stessa foto — prima delle forbici. BoduareLabs ©. Gira su **Catalina (10.15)** in poi. Pensata per **saloni e acconciatori**: modalità cliente con nome + storico locale per il test decisionale pre-taglio.
 
 *Finestra: PRIMA/DOPO, scelta taglio + colore, storico clienti (mockup fedele al codice tkinter).*
