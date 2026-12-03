@@ -15,6 +15,10 @@ App macOS per la **prova fotorealistica di tagli e colori**: carichi una foto, s
 - 👩‍💼 Modalità salone: nome cliente su ogni risultato, storico locale (JSON in `lavoro/`)
 - 🐍 Solo stdlib Python 3.8 + tkinter: zero dipendenze, gira su Catalina
 
+![Capelli 3.0 AR live: maschera poly sopra video reale](docs/screenshot-capelli-ar-it.png)
+
+**NOVITÀ — Modalità AR live (web):** apri `web/index.html` nel browser (serve rete una volta per scaricare il modello volto): la maschera poly di capelli segue i tuoi movimenti su **video live o foto** — stessi 12 tagli × 9 colori, nome cliente, salvataggio PNG one-click. Ideale su tablet in salone. Niente account, nessun video lascia il dispositivo.
+
 ## Requisiti
 
 - macOS **Catalina (10.15)** o superiore, Python 3.8+
