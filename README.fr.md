@@ -6,7 +6,7 @@
 
 ![Démo Capelli 3.0 : photo, coupe et couleur, avant/après, dossier — pas à pas](docs/demo-capelli-fr.gif)
 
-App macOS pour l'**essai photoréaliste de coupes et couleurs** : chargez une photo, choisissez coupe et couleur, et voyez-vous avec le nouveau look — même visage, même photo — avant les ciseaux. BoduareLabs ©. Fonctionne sur **Catalina (10.15)** et versions suivantes. Pensée pour les **salons et coiffeurs** : mode cliente avec nom + historique local pour le test de décision pré-coupe.
+App macOS pour l'**essai photoréaliste de coupes et couleurs** : chargez une photo, choisissez coupe et couleur, et voyez-vous avec le nouveau look — même visage, même photo — avant les ciseaux. BoduareLabs ©. Fonctionne sur **Catalina (10.15)** et versions suivantes — **Monterey (12)** sur Mac Pro 2013 (Trashcan) inclus. Pensée pour les **salons et coiffeurs** : mode cliente avec nom + historique local pour le test de décision pré-coupe.
 
 *Fenêtre : AVANT/APRÈS, choix coupe + couleur, historique clientes (maquette fidèle au code tkinter).*
 
@@ -23,7 +23,7 @@ App macOS pour l'**essai photoréaliste de coupes et couleurs** : chargez une ph
 
 ## Prérequis
 
-- macOS **Catalina (10.15)** ou supérieur, Python 3.8+
+- macOS **Catalina (10.15)** ou supérieur (**Monterey (12)** sur Mac Pro 2013 inclus), Python 3.8+
 - Une clé image-edit (choisissez-en une) :
   - **Gemini** (par défaut : simple et économique) — clé gratuite sur https://aistudio.google.com/apikey
   - **OpenAI** (`gpt-image-1`, payant) — `config-esempio-openai.json`
@@ -60,6 +60,16 @@ Fournisseur custom : tout endpoint image-edit OpenAI-compatible (`provider: cust
 ## Confidentialité (au salon, lisez ceci)
 
 La photo de la cliente est envoyée au fournisseur choisi en config : expliquez où elle va et demandez le consentement avant de générer. Les fichiers restent dans `lavoro/` sur votre Mac : supprimez-les en fin de journée si besoin. Docs internes en italien (voir `docs/MODELLI.md`).
+
+## Monterey sur Mac Pro 2013 (Trashcan) : TIPS et SOLUTIONS
+
+Pensé pour ce Mac : **Mac Pro 2013 (MacPro6,1, Trashcan) — Xeon 6 cœurs, 64 Go de RAM, double AMD FirePro D500 — sous macOS Monterey (12.x)**, le dernier macOS officiel pour cette machine. Catalina reste pris en charge : ci-dessous des notes pour Monterey.
+
+- **Bon Python** : installe Python 3.11/3.12 Intel 64 bits depuis python.org (NI le Python système NI les builds ARM). Test : `python3 -c "import tkinter; print('ok')"`.
+- **Lancement** : `python3 capelli.py` depuis le Terminal. Si la fenêtre reste blanche, relance depuis le Terminal pour lire l'erreur.
+- **IA locale sur CPU** : les D500 n'accélèrent pas les modèles — tout tourne sur le CPU 6 cœurs. Avec 64 Go garde navigateur + modèle ouverts : modèles 7B (`ollama pull qwen2.5-vl:7b`) ; la première réponse est lente, c'est normal.
+- **Autorisations** : au premier lancement, autorise Micro/Accès complet au disque dans Réglages Système → Confidentialité et Sécurité si demandé.
+- **WORKAROUND pour `.command`** : GitHub retire le bit exécutable → `chmod +x *.command` avant le double-clic.
 
 ## Licence
 
