@@ -15,6 +15,10 @@ App macOS para la **prueba fotorrealista de cortes y colores**: subes una foto, 
 - 👩‍💼 Modo salón: nombre de cliente en cada resultado, historial local (JSON en `lavoro/`)
 - 🐍 Solo stdlib Python 3.8 + tkinter: cero dependencias, funciona en Catalina
 
+![Capelli 3.0 AR en vivo: máscara poly sobre video real](docs/screenshot-capelli-ar-es.png)
+
+**NOVEDAD — Modo AR en vivo (web):** abre `web/index.html` en el navegador (necesita red una vez para descargar el modelo de rostro): la máscara poly sigue tus movimientos en **video en vivo o foto** — los mismos 12 cortes × 9 colores, nombre de clienta, guardado PNG en un clic. Ideal en tableta en el salón. Sin cuentas, ningún video sale del dispositivo.
+
 ## Requisitos
 
 - macOS **Catalina (10.15)** o superior, Python 3.8+
