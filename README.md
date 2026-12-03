@@ -15,6 +15,10 @@ macOS desktop app for **photorealistic hairstyle try-on**: upload a photo, pick 
 - 👩‍💼 Salon mode: client name on every result, local history (JSON in `lavoro/`)
 - 🐍 Stdlib Python 3.8 + tkinter only: zero dependencies, runs on Catalina
 
+![Capelli 3.0 live AR: poly mask over real video](docs/screenshot-capelli-ar-en.png)
+
+**NEW — Live AR mode (web):** open `web/index.html` in a browser (internet needed once to download the face model): the poly hair mask follows your movement on **live video or a photo** — same 12 cuts × 9 colors, client name, one-click PNG save. Best on a tablet in the salon. No accounts, no video leaves the device.
+
 ## Requirements
 
 - macOS **Catalina (10.15)** or later, Python 3.8+
