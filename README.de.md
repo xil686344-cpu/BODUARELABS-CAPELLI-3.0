@@ -15,6 +15,10 @@ macOS-App für die **fotorealistische Anprobe von Schnitten und Farben**: Foto l
 - 👩‍💼 Salonmodus: Kundenname auf jedem Ergebnis, lokaler Verlauf (JSON in `lavoro/`)
 - 🐍 Nur Stdlib-Python 3.8 + tkinter: null Abhängigkeiten, läuft auf Catalina
 
+![Capelli 3.0 Live-AR: Poly-Maske über Echtzeit-Video](docs/screenshot-capelli-ar-de.png)
+
+**NEU — Live-AR-Modus (Web):** `web/index.html` im Browser öffnen (Netz einmal nötig für das Gesichtsmodell): Die Poly-Maske folgt deinen Bewegungen auf **Live-Video oder Foto** — gleiche 12 Schnitte × 9 Farben, Kundenname, PNG-Speichern per Klick. Ideal auf dem Tablet im Salon. Keine Konten, kein Video verlässt das Gerät.
+
 ## Voraussetzungen
 
 - macOS **Catalina (10.15)** oder neuer, Python 3.8+
