@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Capelli 3.0 — prova AR live</title>
+<style>
+  :root { color-scheme: dark; }
+  body { margin: 0; background: #141318; color: #f2f0f7; font-family: system-ui, sans-serif; text-align: center; }
+  header { padding: 14px 10px 4px; }
+  header h1 { margin: 0; font-size: 20px; }
+  header p { margin: 4px 0 0; color: #b9b4c7; font-size: 13px; }
+  #palco { position: relative; display: inline-block; max-width: 96vw; margin-top: 10px; }
+  #tela { max-width: 96vw; max-height: 52vh; border-radius: 12px; background: #000; }
+  #cam { display: none; }
+  #live { position: absolute; top: 10px; left: 12px; background: #e62e2e; color: #fff;
+          font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 20px; }
+  #barra { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin: 12px 8px; align-items: center; }
+  button { font-size: 14px; border: 0; border-radius: 8px; padding: 9px 14px; cursor: pointer; }
+  #btnFoto { background: #007aff; color: #fff; }
+  #btnLive { background: #33333d; color: #fff; }
+  #btnSalva { background: #7b2fbe; color: #fff; font-weight: 700; }
+  #cliente { font-size: 14px; padding: 8px 10px; border-radius: 8px; border: 1px solid #444; background: #1e1d24; color: #fff; width: 150px; }
+  h3 { margin: 12px 0 6px; font-size: 13px; color: #b9b4c7; text-transform: uppercase; letter-spacing: 1px; }
+  #stili { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; padding: 0 10px; }
+  .chip { background: #26252e; color: #eee; border: 1px solid #3a3944; padding: 7px 12px; font-size: 13px; }
+  .chip.on { background: #7b2fbe; border-color: #7b2fbe; color: #fff; }
+  #colori { display: flex; gap: 8px; justify-content: center; padding: 2px 10px; }
+  .sw { width: 34px; height: 34px; border-radius: 50%; border: 2px solid transparent; padding: 0; }
+  .sw.on { border-color: #fff; }
+  #stato { margin: 12px; color: #9a94a8; font-size: 13px; min-height: 18px; }
+  footer { color: #6e6a7d; font-size: 12px; padding: 0 16px 20px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Capelli 3.0 — prova AR live</h1>
+  <p>Maschera poly sopra video reale: muoviti, i capelli ti seguono. BoduareLabs ©</p>
+</header>
+
+<div id="palco">
+  <video id="cam" playsinline muted></video>
+  <canvas id="tela" width="640" height="480"></canvas>
+  <div id="live">● LIVE</div>
+</div>
+
+<div id="barra">
+  <button id="btnFoto">📷 Foto</button>
+  <button id="btnLive">🎥 Live</button>
+  <input id="cliente" placeholder="Cliente (salone)" maxlength="30">
+  <button id="btnSalva">💾 Salva look</button>
+  <input type="file" id="fotoInput" accept="image/*" hidden>
+</div>
+
+<h3>Taglio</h3>
+<div id="stili"></div>
+<h3>Colore</h3>
+<div id="colori"></div>
+<div id="stato">avvio…</div>
+
+<footer>
+  Al primo avvio scarica il modello volto (~10&nbsp;MB, serve rete).
+  La foto/video resta sul tuo dispositivo per il live; per la modalità foto AI fotorealistica usa l'app Python (vedi README).
+  In salone: spiega al cliente dove va la sua immagine e chiedi il consenso.
+</footer>
+
+<script src="./hair.js"></script>
+<script type="module" src="./app.js"></script>
+</body>
+</html>
